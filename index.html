@@ -289,10 +289,17 @@ body.large .hand-area .section-heading h2{font-size:20px}
 .play-area{height:345px;grid-template-rows:auto minmax(0,1fr) auto}
 .hand-area{height:320px;grid-template-rows:auto minmax(0,1fr)}
 .table-cards,.hand-cards{
- width:100%;min-height:0;align-content:start;overflow:auto;scrollbar-gutter:stable;
- padding:12px 14px 8px 6px;
+ display:flex;flex-wrap:wrap;justify-content:flex-start;align-content:flex-start;
+ width:100%;max-width:none;min-height:0;gap:8px;
+ overflow-x:hidden;overflow-y:auto;scrollbar-width:none;
+ padding:16px 18px 8px 6px;
 }
-.table-slot,.hand-slot{width:calc(100% * var(--hwatu-scale));justify-self:center}
+.table-cards::-webkit-scrollbar,.hand-cards::-webkit-scrollbar{display:none}
+.table-slot,.hand-slot{
+ flex:0 0 auto;width:calc(clamp(62px,21vw,108px) * var(--hwatu-scale));
+}
+.table-cards:focus-visible,.hand-cards:focus-visible{outline:2px solid #ffbc39;outline-offset:-2px}
+.hand-cards .matchable{outline-offset:0}
 .captured-card{align-items:center}
 .captured-card .double-pi-label{align-self:stretch}
 .captured-face{width:calc(34px * var(--hwatu-scale))}
@@ -323,8 +330,8 @@ body.large .hand-area .section-heading h2{font-size:20px}
 <section class="board" aria-label="고스톱 게임판">
   <div class="opponent"><div class="section-heading"><div class="hand-heading"><h2><span id="opponentHandTitle">상대의 패</span> <span id="aiHandCount">(10장)</span></h2><strong class="hand-score" id="aiScore" aria-label="상대 점수 0점">0점</strong><span class="hand-go" id="aiGo" hidden></span><span class="hand-turn" id="aiTurn" role="status" hidden>상대 차례</span></div></div><div class="opponent-top"><div id="aiBacks" class="card-backs" aria-label="상대의 비공개 패 10장"></div><div id="aiCollection" class="collection" aria-label="상대가 모은 패"></div></div></div>
   <section class="capture-panel ai-captured-panel" aria-labelledby="aiCapHeading"><div class="capture-panel-head"><h3 id="aiCapHeading">상대가 가져온 패</h3></div><div class="captured-groups" id="aiCaptured" aria-label="상대가 모은 실제 화투패 그림"></div></section>
-  <div class="play-area"><div class="section-heading"><h2>🌸 가운데 놓인 패</h2><span class="meta" id="roundSettings">3점 기준 · 점당 100냥</span></div><div id="tableCards" class="table-cards" aria-label="가운데 놓인 화투패"></div><div class="table-bottom"><span class="deck-icon">✿ 화투 더미</span><span id="drawCount">20장 남음</span></div></div>
-  <div class="hand-area" id="playerArea"><div class="section-heading"><div class="hand-heading"><h2>😊 내가 가진 패 <span id="playerHandCount">(10장)</span></h2><strong class="hand-score" id="myScore" aria-label="내 점수 0점">0점</strong><span class="hand-go" id="myGo" hidden></span><span class="hand-turn" id="myTurn" role="status">내 차례</span></div><button class="meta hand-restart" id="handRestart" type="button" hidden disabled>↻ 새 판 시작</button><button class="meta hand-restart" id="drawOnly" type="button" hidden disabled>더미만 뒤집기</button></div><div id="handCards" class="hand-cards" aria-label="내 손에 든 화투패"></div></div>
+  <div class="play-area"><div class="section-heading"><h2>🌸 가운데 놓인 패</h2><span class="meta" id="roundSettings">3점 기준 · 점당 100냥</span></div><div id="tableCards" class="table-cards" tabindex="0" aria-label="가운데 놓인 화투패"></div><div class="table-bottom"><span class="deck-icon">✿ 화투 더미</span><span id="drawCount">20장 남음</span></div></div>
+  <div class="hand-area" id="playerArea"><div class="section-heading"><div class="hand-heading"><h2>😊 내가 가진 패 <span id="playerHandCount">(10장)</span></h2><strong class="hand-score" id="myScore" aria-label="내 점수 0점">0점</strong><span class="hand-go" id="myGo" hidden></span><span class="hand-turn" id="myTurn" role="status">내 차례</span></div><button class="meta hand-restart" id="handRestart" type="button" hidden disabled>↻ 새 판 시작</button><button class="meta hand-restart" id="drawOnly" type="button" hidden disabled>더미만 뒤집기</button></div><div id="handCards" class="hand-cards" tabindex="0" aria-label="내 손에 든 화투패"></div></div>
   <section class="capture-panel my-captured-panel" aria-labelledby="myCapHeading"><div class="capture-panel-head"><h3 id="myCapHeading">😊 내가 가져온 패 <span id="myCapturedCount">0장</span></h3><div class="collection" id="myCollection" aria-label="내가 모은 패의 종류별 장수"></div></div><div class="captured-groups" id="myCaptured" aria-label="내가 모은 실제 화투패 그림"></div><p class="capture-score" id="captureScore" role="status" hidden></p></section>
 </section>
 <p class="footer">게임머니는 화면에서만 사용하는 가상 점수입니다. 실제 돈으로 바꿀 수 없습니다. 일반 고스톱의 복잡한 특수 규칙은 일부 생략했어요.<br>
