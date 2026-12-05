@@ -283,6 +283,30 @@ body.large .hand-area .section-heading h2{font-size:20px}
  font-size:12px;font-weight:900;line-height:15px;white-space:nowrap;pointer-events:none;
 }
 .captured-card .double-pi-label{position:static;transform:none;text-align:center;font-size:11px;line-height:16px;padding:0 2px}
+/* Keep card counts from shifting the board during play. */
+:root{--hwatu-scale:.8}
+.play-area,.hand-area{display:grid;min-height:0;min-width:0}
+.play-area{height:345px;grid-template-rows:auto minmax(0,1fr) auto}
+.hand-area{height:320px;grid-template-rows:auto minmax(0,1fr)}
+.table-cards,.hand-cards{
+ width:100%;min-height:0;align-content:start;overflow:auto;scrollbar-gutter:stable;
+ padding:12px 14px 8px 6px;
+}
+.table-slot,.hand-slot{width:calc(100% * var(--hwatu-scale));justify-self:center}
+.captured-card{align-items:center}
+.captured-card .double-pi-label{align-self:stretch}
+.captured-face{width:calc(34px * var(--hwatu-scale))}
+.my-captured-panel .captured-face{width:calc(52px * var(--hwatu-scale))}
+.ai-captured-panel .captured-face{width:calc(30px * var(--hwatu-scale))}
+.match-choice .card{width:calc(clamp(60px,22vw,96px) * var(--hwatu-scale))}
+.match-choice .match-played .card{width:calc(clamp(42px,13vw,58px) * var(--hwatu-scale))}
+.shake-reveal .card{width:calc(clamp(52px,17vw,82px) * var(--hwatu-scale))}
+@media(max-width:690px){
+ .play-area{height:300px}
+ .hand-area{height:280px}
+ .my-captured-panel .captured-face{width:calc(43px * var(--hwatu-scale))}
+ .ai-captured-panel .captured-face{width:calc(29px * var(--hwatu-scale))}
+}
 </style>
 </head>
 <body>
@@ -525,6 +549,11 @@ arbitrarily-targeted use).
    <output id="soundVolumeValue" for="soundVolume">100%</output>
    <input id="soundVolume" type="range" min="0" max="100" step="1" value="100">
   </div>
+  <div class="setting-group volume-setting">
+   <label for="hwatuSize">화투 크기</label>
+   <output id="hwatuSizeValue" for="hwatuSize">80%</output>
+   <input id="hwatuSize" type="range" min="60" max="100" step="5" value="80">
+  </div>
  </div>
  <p class="option-status"><strong id="difficultyInfo"></strong><span id="targetDescription"></span></p>
  <form method="dialog"><button type="submit">닫기</button></form>
@@ -603,6 +632,7 @@ const DIFFICULTIES={
 let soundOn=true,voiceOn=true,bigOn=false,showMatches=true,difficulty='beginner',audioContext=null,aiTimer=null;
 let cardLabelsOn=false;
 let soundVolume=100;
+let hwatuSize=80;
 const pointRates=[100,200,300,400,500,600,700,800,900,1000];
 const numberFormat=new Intl.NumberFormat('ko-KR');
 let nextTarget=3;
@@ -612,6 +642,8 @@ try {
  bigOn=localStorage.getItem('flowergos-big')==='1';
  soundOn=localStorage.getItem('flowergos-sound')!=='0';
  voiceOn=localStorage.getItem('flowergos-voice')!=='0';
+ const savedHwatuSize=Number(localStorage.getItem('flowergos-hwatu-size'));
+ if(savedHwatuSize>=60&&savedHwatuSize<=100&&savedHwatuSize%5===0)hwatuSize=savedHwatuSize;
  const savedVolume=localStorage.getItem('flowergos-volume');
  if(savedVolume!==null && /^(?:[0-9]{1,2}|100)$/.test(savedVolume))soundVolume=Number(savedVolume);
  cardLabelsOn=localStorage.getItem('flowergos-card-labels')==='1';
@@ -1458,6 +1490,19 @@ $('pointRateSelect').addEventListener('change',event=>{
  nextPointRate=value;
  try{localStorage.setItem('flowergos-point-rate',String(value));}catch(e){}
  renderTargetDescription();
+});
+const hwatuSizeInput=$('hwatuSize');
+function renderHwatuSize(){
+ hwatuSizeInput.value=String(hwatuSize);
+ hwatuSizeInput.setAttribute('aria-valuetext',hwatuSize+'%');
+ $('hwatuSizeValue').value=hwatuSize+'%';
+ document.documentElement.style.setProperty('--hwatu-scale',String(hwatuSize/100));
+}
+renderHwatuSize();
+hwatuSizeInput.addEventListener('input',()=>{
+ hwatuSize=hwatuSizeInput.valueAsNumber;
+ renderHwatuSize();
+ try{localStorage.setItem('flowergos-hwatu-size',String(hwatuSize));}catch(e){}
 });
 const soundVolumeInput=$('soundVolume');
 function renderSoundVolume(){
