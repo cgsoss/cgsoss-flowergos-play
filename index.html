@@ -314,9 +314,136 @@ body.large .hand-area .section-heading h2{font-size:20px}
  .my-captured-panel .captured-face{width:calc(43px * var(--hwatu-scale))}
  .ai-captured-panel .captured-face{width:calc(29px * var(--hwatu-scale))}
 }
+
+/* PC 화면: 상단/상대 정보는 한 줄로 압축하고 내 손패를 가장 크게 표시. */
+@media (min-width:1050px){
+ body.pc-layout .top{border-bottom-width:2px}
+ body.pc-layout .top-inner{
+  max-width:none;min-height:0;padding:3px 14px;gap:8px;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ }
+ body.pc-layout .brand{gap:7px;min-width:0;white-space:nowrap}
+ body.pc-layout .brand-flower{width:25px;height:25px;border-radius:7px;font-size:18px;flex:0 0 auto;box-shadow:none}
+ body.pc-layout .brand h1{font-size:18px;letter-spacing:-.5px;line-height:1.1}
+ body.pc-layout .brand p{display:none}
+ body.pc-layout .top-inner>.toolbar{gap:5px;flex-wrap:nowrap}
+ body.pc-layout .top-inner>.toolbar button{
+  min-height:28px;padding:2px 9px;font-size:13px;line-height:1.3;
+  border-width:1px;border-radius:6px;white-space:nowrap;
+ }
+ body.pc-layout .wallet{display:flex;gap:6px;padding:2px 8px;border-radius:6px;line-height:1.25;white-space:nowrap}
+ body.pc-layout .wallet b{font-size:11px}
+ body.pc-layout .wallet strong{font-size:18px;line-height:1.25}
+ body.pc-layout .wallet span{font-size:10px}
+ body.pc-layout .wallet button{margin:0;padding:1px 4px;font-size:10px}
+ body.pc-layout .app{max-width:none;padding:0 8px 6px}
+ body.pc-layout .board{
+  display:grid;
+  grid-template-columns:minmax(160px,12%) minmax(0,1fr) minmax(195px,17%);
+  grid-template-rows:auto minmax(0,1fr) minmax(0,1.15fr);
+  grid-template-areas:"ai opponent my" "ai table my" "ai hand my";
+  gap:8px;
+  height:calc(100dvh - 45px);
+  min-height:500px;
+  margin-top:4px;
+  padding:8px;
+  border-width:4px;
+ }
+ body.pc-layout .opponent{
+  grid-area:opponent;min-width:0;padding:0 5px;
+  display:flex;align-items:center;gap:10px;flex-wrap:nowrap;
+ }
+ body.pc-layout .opponent .section-heading{margin:0;flex:0 0 auto}
+ body.pc-layout .opponent .hand-heading{gap:2px 5px;flex-wrap:nowrap;white-space:nowrap;align-items:center}
+ body.pc-layout .opponent .section-heading h2{font-size:13px;letter-spacing:-.2px}
+ body.pc-layout .opponent .hand-score{font-size:13px}
+ body.pc-layout .opponent .hand-go,body.pc-layout .opponent .hand-turn{font-size:11px}
+ body.pc-layout .opponent-top{flex:1;min-width:0;gap:6px;flex-wrap:nowrap}
+ body.pc-layout .card-backs{min-height:22px;padding-left:3px;flex:0 0 auto}
+ body.pc-layout .card-backs .back{width:16px;height:22px;font-size:10px;border-radius:3px;border-width:1px;margin-left:-2px;box-shadow:1px 1px 0 #07372b}
+ body.pc-layout .opponent .collection{gap:3px;flex-wrap:nowrap}
+ body.pc-layout .opponent .collection .counter{padding:1px 4px;font-size:11px;line-height:1.4;border-radius:5px;white-space:nowrap}
+ body.pc-layout .opponent .collection .counter strong{font-size:12px}
+ body.pc-layout .play-area{grid-area:table;height:auto;min-height:0;margin:0;padding:8px 9px 6px}
+ body.pc-layout .hand-area{grid-area:hand;height:auto;min-height:0;margin:0;padding:8px 6px 6px;border:1px solid #ffffff45}
+ body.pc-layout .section-heading{margin-bottom:2px;gap:5px}
+ body.pc-layout .play-area .section-heading h2{font-size:19px}
+ body.pc-layout .hand-area .section-heading h2{font-size:20px}
+ body.pc-layout .section-heading .meta{font-size:12px;padding:2px 7px}
+ body.pc-layout .hand-area .hand-restart{min-height:28px}
+ body.pc-layout .table-bottom{margin-top:2px;font-size:12px;gap:7px}
+ body.pc-layout .deck-icon{padding:2px 8px;border-width:1px}
+ body.pc-layout .table-cards,body.pc-layout .hand-cards{
+  gap:6px;overflow:auto;scrollbar-width:none;align-content:center;align-content:safe center;
+ }
+ body.pc-layout .table-cards{padding:24px 22px 12px 6px}
+ body.pc-layout .hand-cards{padding:4px 5px 10px 5px}
+ body.pc-layout .hand-slot{padding-top:14px}
+ body.pc-layout .table-slot,body.pc-layout .hand-slot{
+  width:var(--pc-fit-card,calc(160px * var(--hwatu-scale)));
+  flex:0 0 auto;
+ }
+ body.pc-layout .table-slot .card{width:100%}
+ body.pc-layout .capture-panel{
+  display:flex;flex-direction:column;
+  min-width:0;min-height:0;margin:0;padding:10px;
+ }
+ body.pc-layout .ai-captured-panel{grid-area:ai}
+ body.pc-layout .my-captured-panel{grid-area:my}
+ body.pc-layout .capture-panel-head{flex:0 0 auto;margin-bottom:8px;gap:4px}
+ body.pc-layout .capture-panel-head h3{font-size:18px}
+ body.pc-layout .my-captured-panel .collection{display:none}
+ body.pc-layout .captured-groups{
+  display:flex;flex-direction:column;flex:1 1 0;
+  gap:7px;min-height:0;overflow:auto;scrollbar-width:thin;
+ }
+ body.pc-layout .captured-kind{
+  flex:1 0 auto;padding:6px 7px;border-radius:8px;
+ }
+ body.pc-layout .captured-kind-title{font-size:14px;padding:0 1px 5px}
+ body.pc-layout .my-captured-panel .captured-kind-title{font-size:16px}
+ body.pc-layout .captured-faces{
+  gap:4px;min-height:0;align-content:flex-start;
+ }
+ body.pc-layout .ai-captured-panel .captured-face{
+  width:var(--pc-fit-capture,calc(38px * var(--hwatu-scale)));
+ }
+ body.pc-layout .my-captured-panel .captured-face{
+  width:var(--pc-fit-capture,calc(56px * var(--hwatu-scale)));
+ }
+ body.pc-layout .captured-card .double-pi-label{font-size:10px;line-height:13px}
+ body.pc-layout .capture-score{flex:0 0 auto;font-size:14px;margin-top:7px}
+ body.pc-layout .footer{margin-top:9px;font-size:12px}
+ body.pc-layout .audio-credits{margin-top:2px}
+ body.pc-layout .audio-credits summary{padding:3px}
+}
+
+.pc-game-only{display:none!important}
+@media(min-width:1050px){
+ body.pc-layout .pc-game-only{display:revert!important}
+ body.pc-layout .top-inner>.toolbar #gameExit{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  min-height:32px;background:#b72f39;color:#fff;border-color:#efadb2;
+  font-weight:900;font-size:15px;padding:3px 9px;white-space:nowrap;
+ }
+ body.pc-layout .top-inner>.toolbar #gameExit:hover{background:#8b202b}
+ body.pc-layout .board{height:calc(100dvh - 49px)}
+ body.pc-layout .game-options .screen-mode-controls.pc-game-only{display:flex!important;grid-column:1/-1;gap:7px;align-items:center;flex-wrap:wrap}
+ body.pc-layout .screen-mode-controls button{flex:1;min-height:40px;padding:4px 8px}
+}
+#exitDialog{width:min(490px,calc(100% - 30px));background:#fffaf0;color:#173b30;border:3px solid #b98441;border-radius:18px;padding:24px;text-align:center}
+#exitDialog::backdrop{background:#082a22cc}
+#exitDialog h2{font-size:28px;line-height:1.2;margin:0 0 15px}
+#exitDialog p{font-size:18px;line-height:1.5;margin:10px 0}
+#exitDialog .exit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#exitDialog .exit-actions button{flex:1;min-height:52px;border-radius:10px;padding:10px 12px;font-size:20px;font-weight:900}
+#exitDialog .exit-actions button[hidden]{display:none}
+#exitDialog .exit-actions .danger{background:#b72f39;color:#fff;border:2px solid #8d232b}
+#exitDialog .exit-actions .secondary{background:#fff;border:2px solid #b6c8b9;color:#174d3c}
+
 </style>
 </head>
-<body>
+<body class="pc-layout">
 <header class="top"><div class="top-inner">
   <div class="brand"><div class="brand-flower" aria-hidden="true">🎴</div><div><h1>꽃패 고스톱</h1><p>실제 화투 그림으로 즐기는 쉬운 1대1 맞고</p></div></div>
 <section class="wallet" aria-label="게임머니">
@@ -324,7 +451,7 @@ body.large .hand-area .section-heading h2{font-size:20px}
  <span id="moneyStatus" role="status">잔액 확인 중</span>
  <button type="button" id="moneyRetry" hidden>다시 저장</button>
 </section>
-  <div class="toolbar" aria-label="게임 설정"><button id="newGame" type="button">↻ 새 판</button><button id="showOptions" type="button" aria-haspopup="dialog">⚙ 옵션</button><button id="showRules" type="button">? 게임 방법</button></div>
+  <div class="toolbar" aria-label="게임 설정"><button id="newGame" type="button">↻ 새 판</button><button id="showOptions" type="button" aria-haspopup="dialog">⚙ 옵션</button><button id="showRules" type="button">? 게임 방법</button><button id="gameExit" class="pc-game-only" type="button" aria-haspopup="dialog">✕ 게임 종료</button></div>
 </div></header>
 <main class="app">
 <section class="board" aria-label="고스톱 게임판">
@@ -550,7 +677,7 @@ arbitrarily-targeted use).
 </main>
 <dialog id="gameOptions" class="game-options" aria-labelledby="gameOptionsTitle">
  <h2 id="gameOptionsTitle">게임 옵션</h2>
- <div class="toolbar option-controls" aria-label="게임 설정"><label class="setting-group" for="difficultySelect">난이도 <select id="difficultySelect" aria-label="상대 난이도 선택"><option value="beginner">초급 · 쉬움</option><option value="normal">중급 · 보통</option><option value="expert">고급 · 어려움</option></select></label><label class="setting-group" for="difficultyTier">세부 단계 <select id="difficultyTier"><option value="1">1단계 · 더 쉬움</option><option value="2">2단계 · 기본</option><option value="3">3단계 · 더 어려움</option></select></label><label class="setting-group" for="targetSelect">고·스톱 <select id="targetSelect" aria-describedby="targetDescription"><option value="3">3점</option><option value="5">5점</option></select></label><label class="setting-group" for="pointRateSelect">점당 게임머니 <select id="pointRateSelect" aria-describedby="targetDescription"><option value="100">100냥</option><option value="200">200냥</option><option value="300">300냥</option><option value="400">400냥</option><option value="500">500냥</option><option value="600">600냥</option><option value="700">700냥</option><option value="800">800냥</option><option value="900">900냥</option><option value="1000">1,000냥</option></select></label><button id="matchToggle" type="button" aria-pressed="true">짝 표시</button><button id="cardLabelsToggle" type="button" aria-pressed="false">패 글씨 <span id="cardLabelsStatus" aria-hidden="true">꺼짐</span></button><button id="sizeToggle" type="button" aria-pressed="false">＋ 글씨 크게</button><button id="soundToggle" type="button" aria-pressed="false">♪ 효과음 켜기</button><button id="voiceToggle" type="button" aria-pressed="false">음성 켜기</button>
+ <div class="toolbar option-controls" aria-label="게임 설정"><div class="setting-group screen-mode-controls pc-game-only" aria-label="전체화면 설정"><button id="enterFullscreen" type="button">⛶ 전체화면</button><button id="leaveFullscreen" type="button">▣ 일반화면</button></div><label class="setting-group" for="layoutSelect">화면 배치 <select id="layoutSelect"><option value="pc" selected>PC용</option><option value="mobile">모바일용</option></select></label><label class="setting-group" for="difficultySelect">난이도 <select id="difficultySelect" aria-label="상대 난이도 선택"><option value="beginner">초급 · 쉬움</option><option value="normal">중급 · 보통</option><option value="expert">고급 · 어려움</option></select></label><label class="setting-group" for="difficultyTier">세부 단계 <select id="difficultyTier"><option value="1">1단계 · 더 쉬움</option><option value="2">2단계 · 기본</option><option value="3">3단계 · 더 어려움</option></select></label><label class="setting-group" for="targetSelect">고·스톱 <select id="targetSelect" aria-describedby="targetDescription"><option value="3">3점</option><option value="5">5점</option></select></label><label class="setting-group" for="pointRateSelect">점당 게임머니 <select id="pointRateSelect" aria-describedby="targetDescription"><option value="100">100냥</option><option value="200">200냥</option><option value="300">300냥</option><option value="400">400냥</option><option value="500">500냥</option><option value="600">600냥</option><option value="700">700냥</option><option value="800">800냥</option><option value="900">900냥</option><option value="1000">1,000냥</option></select></label><button id="matchToggle" type="button" aria-pressed="true">짝 표시</button><button id="cardLabelsToggle" type="button" aria-pressed="false">패 글씨 <span id="cardLabelsStatus" aria-hidden="true">꺼짐</span></button><button id="sizeToggle" type="button" aria-pressed="false">＋ 글씨 크게</button><button id="soundToggle" type="button" aria-pressed="false">♪ 효과음 켜기</button><button id="voiceToggle" type="button" aria-pressed="false">음성 켜기</button>
   <div class="setting-group volume-setting">
    <label for="soundVolume">사운드 볼륨</label>
    <output id="soundVolumeValue" for="soundVolume">100%</output>
@@ -564,6 +691,14 @@ arbitrarily-targeted use).
  </div>
  <p class="option-status"><strong id="difficultyInfo"></strong><span id="targetDescription"></span></p>
  <form method="dialog"><button type="submit">닫기</button></form>
+</dialog>
+<dialog id="exitDialog" aria-labelledby="exitTitle" aria-describedby="exitMessage">
+ <h2 id="exitTitle">게임을 종료할까요?</h2>
+ <p id="exitMessage">진행 중인 판은 저장되지 않습니다.</p>
+ <div class="exit-actions">
+  <button id="exitCancel" class="secondary" type="button" autofocus>계속하기</button>
+  <button id="exitConfirm" class="danger" type="button">게임 종료</button>
+ </div>
 </dialog>
 <dialog id="matchChoice" class="game-options match-choice" aria-labelledby="matchChoiceTitle" aria-describedby="matchChoicePrompt">
  <h2 id="matchChoiceTitle">가져갈 패 선택</h2>
@@ -640,12 +775,14 @@ let soundOn=true,voiceOn=true,bigOn=false,showMatches=true,difficulty='beginner'
 let cardLabelsOn=false;
 let soundVolume=100;
 let hwatuSize=80;
+let displayLayout="pc";
 const pointRates=[100,200,300,400,500,600,700,800,900,1000];
 const numberFormat=new Intl.NumberFormat('ko-KR');
 let nextTarget=3;
 let nextPointRate=100;
 let difficultyTier=2;
 try {
+ displayLayout=localStorage.getItem('flowergos-display-layout')==='mobile'?'mobile':'pc';
  bigOn=localStorage.getItem('flowergos-big')==='1';
  soundOn=localStorage.getItem('flowergos-sound')!=='0';
  voiceOn=localStorage.getItem('flowergos-voice')!=='0';
@@ -1027,6 +1164,7 @@ function render(){
   slot.appendChild(cardEl(card,true));
   hand.appendChild(slot);
  });
+ fitPCBoard();
 }
 function sameMonthCards(card,table){
  return table.filter(candidate=>candidate.month===card.month);
@@ -1306,8 +1444,8 @@ function finishGame(winner,detail,soundDelay=0,totalHand=false){
  const icon=winner==='player'?'🏆':winner==='ai'?'🌼':'🤝';
  showDialog({icon,title,victory:winner==='player',body:`<p>${detail}</p><div class="points">😊 나 ${my}점　 ·　 ${opponentName} ${other}점</div>${breakdown}<section class="result-wallet" aria-label="내 게임머니"><span>내 게임머니</span><strong id="resultBalance"></strong><span class="result-wallet-status" id="resultMoneyStatus" role="status">정산 중…</span><button type="button" class="secondary" id="resultMoneyRetry" hidden>다시 저장</button></section>`,buttons:[{label:'↻ 새 판 시작하기',cls:'primary',action:requestNewRound},{label:'최종 패보기',cls:'small-action',action:()=>{
   closeDialog();
-  $('myCaptured').scrollIntoView({block:'center'});
- }}]});
+  if(!isPCLayout())$('myCaptured').scrollIntoView({block:'center'});
+ }},...(isPCLayout()?[{label:'✕ 게임 종료',cls:'danger',action:openExitDialog}]:[])]});
  playSound(winner==='player'?'victory':winner==='ai'?'loss':'draw',soundDelay);
  wallet.record(winner,my,other,state.target,state.pointRate,multiplier);
 }
@@ -1498,12 +1636,164 @@ $('pointRateSelect').addEventListener('change',event=>{
  try{localStorage.setItem('flowergos-point-rate',String(value));}catch(e){}
  renderTargetDescription();
 });
-const hwatuSizeInput=$('hwatuSize');
+
+
+ // Desktop launcher commands are local window-title messages, not network requests.
+ const gamePageTitle=document.title;
+ let desktopToken='';
+ try{
+  const token=new URLSearchParams(window.location.search).get('flowerDesktop');
+  if(/^[a-f0-9]{32}$/.test(token||''))desktopToken=token;
+ }catch(e){}
+ let desktopCommandNumber=0,exitAttemptTimer=null;
+ function sendDesktopCommand(action){
+  if(!desktopToken)return false;
+  document.title='꽃패 고스톱 [FG:'+desktopToken+':'+action+':'+(++desktopCommandNumber)+']';
+  return true;
+ }
+ if(desktopToken)sendDesktopCommand('READY');
+ function closeGameOptions(){
+  const options=$('gameOptions');
+  if(options.open)options.close();
+ }
+ $('enterFullscreen').addEventListener('click',()=>{
+  closeGameOptions();
+  if(sendDesktopCommand('FULL'))return;
+  if(document.fullscreenElement)return;
+  if(!document.documentElement.requestFullscreen){
+   window.alert('이 브라우저에서는 F11 키를 눌러 전체화면으로 전환해 주세요.');
+   return;
+  }
+  document.documentElement.requestFullscreen().catch(()=>window.alert('전체화면 전환이 제한되었습니다. F11 키를 눌러 주세요.'));
+ });
+ $('leaveFullscreen').addEventListener('click',async()=>{
+  closeGameOptions();
+  if(document.fullscreenElement){
+   try{await document.exitFullscreen();}catch(e){}
+  }
+  if(sendDesktopCommand('NORMAL'))return;
+  // A normal page cannot exit browser-level F11 fullscreen via a web API.
+  if(window.outerHeight>=window.screen.height-5&&window.outerWidth>=window.screen.width-5)
+   window.alert('브라우저 전체화면은 F11 키를 눌러 해제해 주세요.');
+ });
+ function resetExitDialog(){
+  if(exitAttemptTimer!==null){clearTimeout(exitAttemptTimer);exitAttemptTimer=null;}
+  $('exitTitle').textContent='게임을 종료할까요?';
+  $('exitMessage').textContent=state&&state.phase==='ended'
+   ? '완료된 판의 정산 기록은 그대로 유지됩니다.'
+   : '진행 중인 판은 저장되지 않습니다.';
+  $('exitConfirm').hidden=false;
+  $('exitConfirm').disabled=false;
+  $('exitCancel').textContent='계속하기';
+ }
+ function openExitDialog(){
+  resetExitDialog();
+  const dialog=$('exitDialog');
+  if(!dialog.open)dialog.showModal();
+ }
+ function cancelExit(){
+  if(exitAttemptTimer!==null){clearTimeout(exitAttemptTimer);exitAttemptTimer=null;}
+  if(desktopToken)sendDesktopCommand('READY');else document.title=gamePageTitle;
+  if($('exitDialog').open)$('exitDialog').close();
+ }
+ function showExitFallback(){
+  if(!$('exitDialog').open)return;
+  $('exitTitle').textContent='게임 창을 닫아 주세요';
+  $('exitMessage').textContent='브라우저에서 직접 닫기를 제한했습니다. 키보드 Alt + F4를 누르면 게임 창이 닫힙니다.';
+  $('exitConfirm').hidden=true;
+  $('exitCancel').textContent='게임 계속하기';
+ }
+ function confirmExit(){
+  $('exitConfirm').disabled=true;
+  $('exitMessage').textContent='게임을 종료하는 중입니다…';
+  sendDesktopCommand('CLOSE');
+  // Preserve the existing wallet and game storage. Only this window is closed.
+  try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}
+  try{window.close();}catch(e){}
+  exitAttemptTimer=setTimeout(showExitFallback,2000);
+ }
+ $('gameExit').addEventListener('click',openExitDialog);
+ $('exitCancel').addEventListener('click',cancelExit);
+ $('exitConfirm').addEventListener('click',confirmExit);
+ $('exitDialog').addEventListener('cancel',event=>{event.preventDefault();cancelExit();});
+
+ const desktopLayoutMedia=window.matchMedia('(min-width:1050px)');
+ function isPCLayout(){return displayLayout==='pc'&&desktopLayoutMedia.matches;}
+ function fitPCBoard(){
+  if(!isPCLayout())return;
+  const ratio=168.2/103.2;
+  const caption=cardLabelsOn?(bigOn?28:25):0;
+  const preferredHand=Math.floor(160*hwatuSize/100);
+  function cardSpace(id){
+   const host=$(id),style=getComputedStyle(host);
+   return {
+    host,
+    count:host.querySelectorAll('.table-slot,.hand-slot').length,
+    width:host.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),
+    height:host.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom),
+    gap:parseFloat(style.gap)||6
+   };
+  }
+  const hand=cardSpace('handCards');
+  const handCols=Math.max(10,hand.count);
+  const handSize=Math.max(1,Math.floor(Math.min(
+   preferredHand,
+   (hand.width-hand.gap*(handCols-1))/handCols,
+   (hand.height-caption-14)/ratio
+  )));
+  hand.host.style.setProperty('--pc-fit-card',handSize+'px');
+  const table=cardSpace('tableCards');
+  const tableCap=Math.max(1,Math.floor(handSize*.88));
+  let tableSize=tableCap;
+  if(table.count&&table.width>0&&table.height>0){
+   let best=0;
+   // Try efficient rows, but never let the center cards become larger than the hand.
+   for(let rows=1;rows<=Math.min(table.count,8);rows++){
+    const cols=Math.ceil(table.count/rows);
+    const byWidth=(table.width-table.gap*(cols-1))/cols;
+    const byHeight=((table.height-table.gap*(rows-1))/rows-caption)/ratio;
+    best=Math.max(best,Math.min(byWidth,byHeight));
+   }
+   tableSize=Math.max(1,Math.min(tableCap,Math.floor(best)));
+  }
+  table.host.style.setProperty('--pc-fit-card',tableSize+'px');
+  // Each side stays within its column: shrink only if captured cards actually overflow.
+  for(const id of ['aiCaptured','myCaptured']){
+   const host=$(id);
+   const preferred=Math.floor((id==='aiCaptured'?38:56)*hwatuSize/100);
+   let size=preferred;
+   host.style.setProperty('--pc-fit-capture',size+'px');
+   while(size>16&&host.scrollHeight>host.clientHeight+1){
+    size=Math.max(16,size-2);
+    host.style.setProperty('--pc-fit-capture',size+'px');
+   }
+  }
+ }
+ function renderDisplayLayout(){
+  document.body.classList.toggle('pc-layout',displayLayout==='pc');
+  $('layoutSelect').value=displayLayout;
+  fitPCBoard();
+ }
+ $('layoutSelect').addEventListener('change',event=>{
+  displayLayout=event.target.value==='mobile'?'mobile':'pc';
+  try{localStorage.setItem('flowergos-display-layout',displayLayout);}catch(e){}
+  renderDisplayLayout();
+  if(isPCLayout())window.scrollTo({top:0,behavior:'instant'});
+ });
+ window.addEventListener('resize',fitPCBoard);
+ if(window.ResizeObserver){
+  const fitObserver=new ResizeObserver(()=>fitPCBoard());
+  fitObserver.observe(document.querySelector('.board'));
+ }
+ renderDisplayLayout();
+
+ const hwatuSizeInput=$('hwatuSize');
 function renderHwatuSize(){
  hwatuSizeInput.value=String(hwatuSize);
  hwatuSizeInput.setAttribute('aria-valuetext',hwatuSize+'%');
  $('hwatuSizeValue').value=hwatuSize+'%';
- document.documentElement.style.setProperty('--hwatu-scale',String(hwatuSize/100));
+  document.documentElement.style.setProperty('--hwatu-scale',String(hwatuSize/100));
+  fitPCBoard();
 }
 renderHwatuSize();
 hwatuSizeInput.addEventListener('input',()=>{
@@ -1535,8 +1825,9 @@ $('cardLabelsToggle').addEventListener('click',()=>{
  cardLabelsOn=!cardLabelsOn;
  storePref('flowergos-card-labels',cardLabelsOn);
  renderCardLabels();
+ fitPCBoard();
 });
-$('sizeToggle').addEventListener('click',()=>{bigOn=!bigOn;document.body.classList.toggle('large',bigOn);$('sizeToggle').setAttribute('aria-pressed',String(bigOn));$('sizeToggle').textContent=bigOn?'− 보통 글씨':'＋ 글씨 크게';storePref('flowergos-big',bigOn);});
+$('sizeToggle').addEventListener('click',()=>{bigOn=!bigOn;document.body.classList.toggle('large',bigOn);$('sizeToggle').setAttribute('aria-pressed',String(bigOn));$('sizeToggle').textContent=bigOn?'− 보통 글씨':'＋ 글씨 크게';storePref('flowergos-big',bigOn);fitPCBoard();});
 $('soundToggle').addEventListener('click',()=>{soundOn=!soundOn;$('soundToggle').setAttribute('aria-pressed',String(soundOn));$('soundToggle').textContent=soundOn?'♪ 효과음 끄기':'♪ 효과음 켜기';storePref('flowergos-sound',soundOn);if(soundOn)playSound('match');else clearAudio(effectsChannel);});
 function renderVoiceSetting(){
  $('voiceToggle').setAttribute('aria-pressed',String(voiceOn));
